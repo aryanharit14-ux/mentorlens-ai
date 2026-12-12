@@ -8,7 +8,8 @@
     "start": "next start",
     "build": "next build",
     "check": "eslint app tests && node scripts/policies.mjs && next build && tsc --noEmit && playwright test",
-    "postinstall": "node scripts/assets.mjs"
+    "postinstall": "node scripts/assets.mjs",
+    "test:account": "next build && playwright test account.spec"
   },
   "keywords": [],
   "author": "",

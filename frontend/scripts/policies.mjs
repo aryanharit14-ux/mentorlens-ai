@@ -68,3 +68,17 @@ await ballots.exec(`set test.uid='${b}'`);
 assert.equal((await ballots.query("select * from reviews")).rows.length, 0);
 await save(b);
 await ballots.close();
+const combined = new PGlite();
+await combined.exec(
+  "create role anon; create role authenticated;create role service_role bypassrls;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql as $$select null::uuid$$;",
+);
+await combined.exec(readFileSync("../database/setup.sql", "utf8"));
+assert.equal(
+  (
+    await combined.query(
+      "select * from pg_tables where schemaname='public' and rowsecurity",
+    )
+  ).rows.length,
+  3,
+);
+await combined.close();

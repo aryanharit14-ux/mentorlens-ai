@@ -71,10 +71,10 @@ def generate(client, item, strategy="question-v1"):
 
 
 def reserve(client, user, request_id):
-    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    key = os.environ["SUPABASE_SECRET_KEY"]
     response = client.post(
         os.environ["SUPABASE_URL"] + "/rest/v1/rpc/reserve_hint",
-        headers={"apikey": key, "Authorization": "Bearer " + key},
+        headers={"apikey": key},
         json={
             "learner": user,
             "rid": str(request_id),
@@ -91,7 +91,7 @@ def identify(client, authorization):
     response = client.get(
         os.environ["SUPABASE_URL"] + "/auth/v1/user",
         headers={
-            "apikey": os.environ["SUPABASE_ANON_KEY"],
+            "apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"],
             "Authorization": authorization,
         },
     )

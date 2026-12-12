@@ -55,3 +55,27 @@ def test_provider(monkeypatch, reply, status):
     assert (
         client.request("POST", "/hints", json=item, headers=auth).status_code == status
     )
+
+
+def test_supabase_headers(monkeypatch):
+    uid = str(uuid4())
+    monkeypatch.setenv("SUPABASE_URL", "https://mock.invalid")
+    monkeypatch.setenv("SUPABASE_PUBLISHABLE_KEY", "mock-public")
+    monkeypatch.setenv("SUPABASE_SECRET_KEY", "mock-server")
+    monkeypatch.setenv("DAILY_USER_REQUESTS", "2")
+    monkeypatch.setenv("DAILY_BUDGET_MICRO_USD", "100")
+    monkeypatch.setenv("MAX_REQUEST_MICRO_USD", "10")
+
+    def handle(request):
+        if request.url.path == "/auth/v1/user":
+            assert request.headers["apikey"] == "mock-public"
+            assert request.headers["authorization"] == "Bearer mock"
+            return httpx.Response(200, json={"id": uid})
+        assert request.url.path == "/rest/v1/rpc/reserve_hint"
+        assert request.headers["apikey"] == "mock-server"
+        assert "authorization" not in request.headers
+        return httpx.Response(200, json=True)
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
+        assert main.identify(transport, "Bearer mock") == uid
+        assert main.reserve(transport, uid, uuid4())

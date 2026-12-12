@@ -12,7 +12,7 @@
 2. Open [the editable version](https://mentorlens-ai.vercel.app/solve/find-seven). Fix the failing Python, run the tests and check [your progress](https://mentorlens-ai.vercel.app/progress).
 3. In the [evaluation lab](https://mentorlens-ai.vercel.app/evaluation), score each hint for accuracy and guidance. Flag any answer that gives away the solution. Vote or choose a tie to reveal the teaching strategies.
 
-**Public release** · Guests have the full exercise library, authored hints, browser-local progress, rule-based recommendations and personal reviews. The guided example uses a recorded trace. Free-form exercises execute in MicroPython. The public build has no cloud sign-in or paid model calls. [Configuration and verification](docs/release.md) covers the optional integrations.
+**Public release** · Guests have the full exercise library, authored hints, browser-local progress, rule-based recommendations and personal reviews. The guided example uses a recorded trace. Free-form exercises execute in MicroPython. The public build has no cloud sign-in or paid model calls. [Supabase setup](docs/supabase.md) and [configuration and verification](docs/release.md) cover the optional integrations.
 
 ## Run locally
 
