@@ -1,4 +1,5 @@
 "use client";
+import { origin, liveHint } from "../../live";
 import { history } from "../../history";
 import { useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
@@ -12,7 +13,17 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
     [plain, toggle] = useState(false),
     [status, report] = useState("Ready to test."),
     [level, hint] = useState(0);
-  const busy = status === "Running…";
+  const [live, opt] = useState(false),
+    [answer, show] = useState<string | null>(null),
+    [pending, wait] = useState(false);
+  async function nextHint() {
+    const next = level + 1;
+    wait(true);
+    show(live && next < 4 ? await liveHint(p, code, next) : null);
+    hint(next);
+    wait(false);
+  }
+  const busy = pending || status === "Running…";
   async function run() {
     report("Running…");
     try {
@@ -52,6 +63,7 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
             set(p.code);
             report("Ready to test.");
             hint(0);
+            show(null);
           }}
         >
           <RotateCcw />
@@ -113,19 +125,43 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
             <strong>
               <Lightbulb /> Tutor hints
             </strong>
+            {origin && (
+              <label className="block mt-3">
+                <input
+                  type="checkbox"
+                  disabled={busy}
+                  checked={live}
+                  onChange={(e) => opt(e.target.checked)}
+                />{" "}
+                Send code to OpenAI for hints when signed in
+              </label>
+            )}
+            {level > 0 && (
+              <small>
+                {answer
+                  ? "AI hint"
+                  : live && level < 4
+                    ? "Written hint · AI unavailable or signed out"
+                    : "Written guidance"}
+              </small>
+            )}
             <p>
-              {
-                [
-                  "Try the example, then ask for a hint.",
-                  p.question,
-                  "Check line " + line + " in the original code. " + p.question,
-                  "Reconsider this expression: " + p.bug,
-                  "Replace " + p.bug + " with " + p.repair,
-                ][level]
-              }
+              {pending
+                ? "Preparing hint…"
+                : (answer ??
+                  [
+                    "Try the example, then ask for a hint.",
+                    p.question,
+                    "Check line " +
+                      line +
+                      " in the original code. " +
+                      p.question,
+                    "Reconsider this expression: " + p.bug,
+                    "Replace " + p.bug + " with " + p.repair,
+                  ][level])}
             </p>
             {level < 4 && (
-              <button onClick={() => hint(level + 1)}>
+              <button disabled={busy} onClick={nextHint}>
                 {
                   ["Get a hint", "Next hint", "Next hint", "Reveal solution"][
                     level

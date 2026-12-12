@@ -27,3 +27,4 @@ next-env.d.ts
 frontend/public/vs/
 frontend/public/runtime/
 frontend/public/monaco/
+.ruff_cache/
