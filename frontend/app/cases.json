@@ -1,0 +1,102 @@
+[
+  {
+    "id": "sum-all",
+    "title": "The missing total",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "task": "Return the sum of every number in the list.",
+    "code": "def solve(x):\n    total = 0\n    for n in x[:-1]:\n        total += n\n    return total",
+    "bug": "x[:-1]",
+    "repair": "x",
+    "question": "Does the loop visit the last element?",
+    "tests": [
+      [[1, 2, 4], 7],
+      [[], 0],
+      [[5], 5],
+      [[-1, 1], 0]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "vowels",
+    "title": "A quiet capital",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "task": "Count vowels (a, e, i, o, u) in a string, ignoring case.",
+    "code": "def solve(x):\n    return sum(c in \"aeiou\" for c in x)",
+    "bug": "in x",
+    "repair": "in x.lower()",
+    "question": "How does membership treat uppercase letters?",
+    "tests": [
+      ["Abc", 1],
+      ["", 0],
+      ["audio", 4],
+      ["AE", 2]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "find-seven",
+    "title": "The stuck search",
+    "topic": "Binary search",
+    "difficulty": "Easy",
+    "task": "Return the index of 7 in a sorted list of distinct integers, or -1.",
+    "code": "def solve(x):\n    l, r = 0, len(x) - 1\n    while l <= r:\n        m = (l+r)//2\n        if x[m] == 7:\n            return m\n        if x[m] < 7:\n            l = m\n        else:\n            r = m-1\n    return -1",
+    "bug": "l = m",
+    "repair": "l = m + 1",
+    "question": "Can the left bound stay the same forever?",
+    "tests": [
+      [[3, 7], 1],
+      [[7, 8], 0],
+      [[], -1],
+      [[1], -1],
+      [[7], 0]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "factorial",
+    "title": "The zero product",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "task": "Compute the factorial of a nonnegative integer.",
+    "code": "def solve(x):\n    if x == 0:\n        return 0\n    return x * solve(x-1)",
+    "bug": "return 0",
+    "repair": "return 1",
+    "question": "Which base value leaves multiplication unchanged?",
+    "tests": [
+      [4, 24],
+      [0, 1],
+      [1, 1]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "counts",
+    "title": "First impressions",
+    "topic": "Hash maps",
+    "difficulty": "Easy",
+    "task": "Return a dictionary of character frequencies.",
+    "code": "def solve(x):\n    d = {}\n    for c in x:\n        d[c] = d.get(c, 1) + 1\n    return d",
+    "bug": "get(c, 1)",
+    "repair": "get(c, 0)",
+    "question": "How many times have we seen a new character before counting it?",
+    "tests": [
+      [
+        "aba",
+        {
+          "a": 2,
+          "b": 1
+        }
+      ],
+      ["", {}],
+      [
+        "x",
+        {
+          "x": 1
+        }
+      ]
+    ],
+    "split": "development"
+  }
+]

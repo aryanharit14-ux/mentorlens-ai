@@ -13,6 +13,16 @@ export default function Nav() {
         </Link>
         <nav>
           <Link
+            href="/library"
+            aria-current={
+              path === "/library" || path.startsWith("/solve")
+                ? "page"
+                : undefined
+            }
+          >
+            Library
+          </Link>
+          <Link
             aria-current={
               path === "/" || path.startsWith("/practice") ? "page" : undefined
             }

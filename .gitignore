@@ -23,3 +23,6 @@ benchmarks/raw/
 
 *.tsbuildinfo
 next-env.d.ts
+
+frontend/public/vs/
+frontend/public/runtime/

@@ -24,8 +24,8 @@ The first prototype uses a labeled, prerecorded trace and a choice of edits. Onl
 ### Week 1 — Guest walkthrough
 
 - [x] Scaffold `frontend/` with Next.js, TypeScript and Tailwind. Add a home page and a direct link to `/practice/binary-search`.
-- [ ] Define a typed exercise fixture with slug, topic, difficulty, starter code, examples, trace, hints and explanation. Implement the exercise above with reset and retry.
-- [ ] Add a sample blind comparison with two authored hints. Label sample content and keep demo choices local.
+- [x] Define a typed exercise fixture with slug, topic, difficulty, starter code, examples, trace, hints and explanation. Implement the exercise above with reset and retry.
+- [x] Add a sample blind comparison with two authored hints. Label sample content and keep demo choices local.
 - [ ] Add GitHub Actions for lint, type checking, build and a Playwright walkthrough. Deploy a Vercel preview.
 
 **Pass when** a visitor can finish and reset the exercise by keyboard on desktop or by touch on mobile, with no account, paid requests or backend secrets.
