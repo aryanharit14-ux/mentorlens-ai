@@ -7,7 +7,7 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
-    "check": "eslint app tests && next build && tsc --noEmit && playwright test",
+    "check": "eslint app tests && node scripts/policies.mjs && next build && tsc --noEmit && playwright test",
     "postinstall": "node scripts/assets.mjs"
   },
   "keywords": [],
@@ -25,6 +25,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",

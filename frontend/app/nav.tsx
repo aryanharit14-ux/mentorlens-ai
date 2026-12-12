@@ -38,8 +38,14 @@ export default function Nav() {
             <Columns2 />
             Review
           </Link>
+          <Link
+            href="/progress"
+            aria-current={path === "/progress" ? "page" : undefined}
+          >
+            Progress
+          </Link>
         </nav>
-        <span className="guest">Guest session</span>
+        <span className="guest">Python practice</span>
       </div>
     </header>
   );

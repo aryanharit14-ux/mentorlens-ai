@@ -1,11 +1,12 @@
 "use client";
+import { history } from "../../history";
 import { useState } from "react";
 import Editor, { loader } from "@monaco-editor/react";
 import { Play, Lightbulb, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { type Problem } from "../../catalog";
 import { execute } from "../../run";
-loader.config({ paths: { vs: "/vs" } });
+loader.config({ paths: { vs: "/monaco" } });
 export default function Workspace({ problem: p }: { problem: Problem }) {
   const [code, set] = useState(p.code),
     [plain, toggle] = useState(false),
@@ -15,7 +16,22 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
   async function run() {
     report("Running…");
     try {
-      report(await execute(code, p.tests));
+      const result = await execute(code, p.tests);
+      if (!result.startsWith("Runtime")) {
+        try {
+          await history({
+            id: crypto.randomUUID(),
+            problem: p.id,
+            passed: result.startsWith("Passed"),
+            hints: level,
+            created_at: new Date().toISOString(),
+          });
+        } catch {
+          report(result + " · Progress could not be saved");
+          return;
+        }
+      }
+      report(result);
     } catch {
       report("Runtime unavailable. Retry or open the guided demo.");
     }
