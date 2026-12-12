@@ -30,3 +30,19 @@ for (const mobile of [false, true])
       await page.close();
     },
   );
+test("narrow screens keep core actions in view", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  for (const path of [
+    "/library",
+    "/solve/sum-all",
+    "/review/lab/sum-all",
+    "/progress",
+    "/evaluation",
+  ]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    expect(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+      path,
+    ).toBeTruthy();
+  }
+});

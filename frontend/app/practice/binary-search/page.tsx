@@ -169,6 +169,9 @@ export default function Guided() {
               </button>
             )}
           </section>
+          <Link className="action" href="/solve/find-seven">
+            Edit and run real Python <ArrowRight />
+          </Link>
         </aside>
       </div>
     </>

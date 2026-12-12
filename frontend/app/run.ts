@@ -12,9 +12,10 @@ onmessage=({data,ports})=>{
  worker.postMessage({...data,mod:url(data.mod,'text/javascript'),wasm:url(data.wasm,'application/wasm')})
 }
 </script>`;
-export async function execute(code: string, tests: unknown[]): Promise<string> {
-  if (code.length > 12000) return "Source exceeds 12,000 characters";
-  const [worker, mod, wasm] = await Promise.all(
+let assets: ArrayBuffer[] | undefined;
+async function loadAssets() {
+  if (assets) return assets;
+  assets = await Promise.all(
     ["runner.js", "runtime/micropython.mjs", "runtime/micropython.wasm"].map(
       async (path) => {
         const res = await fetch("/" + path, {
@@ -25,6 +26,11 @@ export async function execute(code: string, tests: unknown[]): Promise<string> {
       },
     ),
   );
+  return assets;
+}
+export async function execute(code: string, tests: unknown[]): Promise<string> {
+  if (code.length > 12000) return "Source exceeds 12,000 characters";
+  const [worker, mod, wasm] = await loadAssets();
   return new Promise((resolve) => {
     const frame = document.createElement("iframe");
     frame.sandbox.add("allow-scripts");

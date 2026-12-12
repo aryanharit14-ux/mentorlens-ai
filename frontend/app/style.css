@@ -372,3 +372,25 @@ progress {
   height: 10px;
   accent-color: var(--green);
 }
+@media (max-width: 480px) {
+  .panel,
+  aside {
+    min-width: 0;
+  }
+  .pad button {
+    white-space: nowrap;
+  }
+  nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .entry b {
+    overflow-wrap: anywhere;
+  }
+  .row select {
+    padding: 8px;
+  }
+  .choices input {
+    min-width: 130px;
+  }
+}

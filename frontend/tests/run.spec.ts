@@ -10,6 +10,7 @@ test("edit, run, fail, recover and time out", async ({ page }) => {
     await expect(page.getByRole("status")).toContainText(status);
   };
   await run("Failed example");
+  await page.route("**/runtime/*", (route) => route.abort());
   const code = page.getByLabel("Python code");
   await code.fill("def solve(x): return sum(x)");
   await run("Passed");
@@ -18,7 +19,7 @@ test("edit, run, fail, recover and time out", async ({ page }) => {
   await code.fill("while True: pass");
   await run("Time limit");
   await expect(code).toHaveValue("while True: pass");
-  await page.getByText("Reset").click();
-  await page.route("**/runtime/*", (route) => route.abort());
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByText("Plain text").click();
   await run("Runtime unavailable");
 });

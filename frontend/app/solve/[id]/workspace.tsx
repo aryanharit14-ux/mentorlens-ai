@@ -24,6 +24,10 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
     wait(false);
   }
   const busy = pending || status === "Running…";
+  function edit(value: string) {
+    set(value);
+    report("Ready to test.");
+  }
   async function run() {
     report("Running…");
     try {
@@ -85,7 +89,7 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
               spellCheck={false}
               value={code}
               disabled={busy}
-              onChange={(e) => set(e.target.value)}
+              onChange={(e) => edit(e.target.value)}
             />
           ) : (
             <Editor
@@ -93,7 +97,7 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
               language="python"
               theme="vs-dark"
               value={code}
-              onChange={(s) => set(s ?? "")}
+              onChange={(s) => edit(s ?? "")}
               options={{
                 readOnly: busy,
                 fontSize: 15,
@@ -112,6 +116,11 @@ export default function Workspace({ problem: p }: { problem: Problem }) {
             </button>
           </div>
           <div role="status">{status}</div>
+          {status.startsWith("Passed") && (
+            <Link href="/progress" className="action">
+              See progress and next exercise →
+            </Link>
+          )}
         </section>
         <aside>
           <section className="panel pad">
