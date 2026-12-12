@@ -82,21 +82,802 @@
     "repair": "get(c, 0)",
     "question": "How many times have we seen a new character before counting it?",
     "tests": [
-      [
-        "aba",
-        {
-          "a": 2,
-          "b": 1
-        }
-      ],
+      ["aba", { "a": 2, "b": 1 }],
       ["", {}],
-      [
-        "x",
-        {
-          "x": 1
-        }
-      ]
+      ["x", { "x": 1 }]
     ],
     "split": "development"
+  },
+  {
+    "id": "peak",
+    "title": "Below sea level",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "task": "Find the largest value in a nonempty list.",
+    "code": "def solve(x):\n    best = 0\n    for n in x:\n        best = max(n, best)\n    return best",
+    "bug": "best = 0",
+    "repair": "best = x[0]",
+    "question": "What if every value is negative?",
+    "tests": [
+      [[-4, -2], -2],
+      [[0], 0],
+      [[5, 2], 5]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "pal",
+    "title": "Mirror test",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "task": "Return 1 if a word reads the same backwards, otherwise 0.",
+    "code": "def solve(x):\n    return int(x == x[::1])",
+    "bug": "x[::1]",
+    "repair": "\"\".join(x[i] for i in range(len(x)-1,-1,-1))",
+    "question": "Which direction does your slice travel?",
+    "tests": [
+      ["sun", 0],
+      ["noon", 1],
+      ["", 1]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "lower",
+    "title": "First nonnegative",
+    "topic": "Binary search",
+    "difficulty": "Easy",
+    "task": "Find the first index with a nonnegative value in a sorted list, or return the list length.",
+    "code": "def solve(x):\n    l,r=0,len(x)\n    while l<r:\n        m=(l+r)//2\n        if x[m] <= 0: l=m+1\n        else: r=m\n    return l",
+    "bug": "<= 0",
+    "repair": "< 0",
+    "question": "Which side should keep a zero?",
+    "tests": [
+      [[-1, 0, 1], 1],
+      [[], 0],
+      [[-3], 1]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "tri",
+    "title": "Staircase",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "task": "Recursively sum integers from 1 to x, returning 0 for zero.",
+    "code": "def solve(x):\n    if not x: return 0\n    return 1 + solve(x-1)",
+    "bug": "1 +",
+    "repair": "x +",
+    "question": "What should each layer contribute?",
+    "tests": [
+      [3, 6],
+      [0, 0],
+      [5, 15]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "unique",
+    "title": "First sight",
+    "topic": "Hash maps",
+    "difficulty": "Easy",
+    "task": "Count distinct integers in the list.",
+    "code": "def solve(x):\n    seen = {}\n    for a in x: seen[a] = 1\n    return len(x)",
+    "bug": "len(x)",
+    "repair": "len(seen)",
+    "question": "Which collection drops duplicate keys?",
+    "tests": [
+      [[2, 2, 4], 2],
+      [[], 0],
+      [[1], 1]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "odds",
+    "title": "Odd ones out",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "task": "Return the odd numbers in their original order.",
+    "code": "def solve(x):\n    return [n for n in x if n % 2 == 0]",
+    "bug": "== 0",
+    "repair": "!= 0",
+    "question": "Which remainder indicates an odd number?",
+    "tests": [
+      [
+        [1, 2, 3],
+        [1, 3]
+      ],
+      [[], []],
+      [[-1], [-1]]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "words",
+    "title": "Extra spaces",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "task": "Count words separated by any amount of whitespace.",
+    "code": "def solve(x):\n    return len(x.split(\" \"))",
+    "bug": "split(\" \")",
+    "repair": "split()",
+    "question": "What tokens do repeated spaces produce?",
+    "tests": [
+      ["a   b", 2],
+      ["", 0],
+      ["hi", 1]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "upper",
+    "title": "Past the zeros",
+    "topic": "Binary search",
+    "difficulty": "Easy",
+    "task": "Count nonpositive numbers in a sorted list.",
+    "code": "def solve(x):\n    a,b=0,len(x)\n    while a<b:\n        mid=(a+b)//2\n        if x[mid] > 0: b=mid\n        else: a=mid+1\n    return b-1",
+    "bug": "b-1",
+    "repair": "b",
+    "question": "How does the first positive index relate to the count?",
+    "tests": [
+      [[-2, 0, 2], 2],
+      [[0], 1],
+      [[], 0]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "reverse",
+    "title": "Unwind",
+    "topic": "Recursion",
+    "difficulty": "Easy",
+    "task": "Reverse a string using recursion.",
+    "code": "def solve(x):\n    if not x: return \"\"\n    return x[0] + solve(x[1:])",
+    "bug": "x[0] + solve(x[1:])",
+    "repair": "solve(x[1:]) + x[0]",
+    "question": "Where should the first letter end up?",
+    "tests": [
+      ["abc", "cba"],
+      ["", ""],
+      ["m", "m"]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "first",
+    "title": "Keep the first",
+    "topic": "Hash maps",
+    "difficulty": "Easy",
+    "task": "Map each character to its first position.",
+    "code": "def solve(x):\n    d = {}\n    for i,c in enumerate(x):\n        d[c] = i\n    return d",
+    "bug": "d[c] = i",
+    "repair": "if c not in d: d[c] = i",
+    "question": "When should an existing key be left alone?",
+    "tests": [
+      ["aba", { "a": 0, "b": 1 }],
+      ["", {}],
+      ["aa", { "a": 0 }]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "diff",
+    "title": "Adjacent changes",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "task": "Return each value minus its immediate predecessor, starting at the second value.",
+    "code": "def solve(x):\n    return [x[i]-x[i-1] for i in range(len(x))]",
+    "bug": "range(len(x))",
+    "repair": "range(1,len(x))",
+    "question": "Which index has no predecessor?",
+    "tests": [
+      [
+        [3, 7, 4],
+        [4, -3]
+      ],
+      [[1], []],
+      [[], []]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "letters",
+    "title": "Letters only",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "task": "Keep only alphabetic characters.",
+    "code": "def solve(x):\n    return \"\".join(c for c in x if c.isalpha() or c.isdigit())",
+    "bug": "c.isalpha() or c.isdigit()",
+    "repair": "c.isalpha()",
+    "question": "Should digits survive the filter?",
+    "tests": [
+      ["a3-b", "ab"],
+      ["", ""],
+      ["456", ""]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "square",
+    "title": "Square floor",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "task": "Return the integer square root rounded down for nonnegative x.",
+    "code": "def solve(x):\n    l,r=0,x\n    while l<=r:\n        m=(l+r)//2\n        if m*m<=x: l=m+1\n        else: r=m-1\n    return l",
+    "bug": "return l",
+    "repair": "return r",
+    "question": "Which bound marks the last valid square?",
+    "tests": [
+      [8, 2],
+      [0, 0],
+      [16, 4]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "fib",
+    "title": "Two steps back",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "task": "Compute Fibonacci number x, starting with 0 and 1.",
+    "code": "def solve(x):\n    if x<2: return x\n    return solve(x-1)+solve(x-1)",
+    "bug": "+solve(x-1)",
+    "repair": "+solve(x-2)",
+    "question": "Are the two previous positions different?",
+    "tests": [
+      [5, 5],
+      [1, 1],
+      [0, 0]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "pairs",
+    "title": "Double counting",
+    "topic": "Hash maps",
+    "difficulty": "Medium",
+    "task": "Count unordered equal-value index pairs.",
+    "code": "def solve(x):\n    d={}\n    total=0\n    for a in x:\n        d[a]=d.get(a,0)+1\n        total+=d[a]\n    return total",
+    "bug": "total+=d[a]",
+    "repair": "total+=d[a]-1",
+    "question": "Does the current item count as its own partner?",
+    "tests": [
+      [[1, 1, 1], 3],
+      [[], 0],
+      [[1, 2], 0]
+    ],
+    "split": "development"
+  },
+  {
+    "id": "rotate",
+    "title": "One seat over",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "task": "Move the last element to the front of a nonempty list.",
+    "code": "def solve(x):\n    return x[1:] + x[:1]",
+    "bug": "x[1:] + x[:1]",
+    "repair": "x[-1:] + x[:-1]",
+    "question": "Which end supplies the new first item?",
+    "tests": [
+      [
+        [1, 2, 3],
+        [3, 1, 2]
+      ],
+      [[2], [2]],
+      [
+        [5, 8],
+        [8, 5]
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "suffix",
+    "title": "File types",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "task": "Return the final extension of a filename containing a dot.",
+    "code": "def solve(x):\n    return x.split(\".\")[1]",
+    "bug": "[1]",
+    "repair": "[-1]",
+    "question": "Can a name have more than one dot?",
+    "tests": [
+      ["a.tar.gz", "gz"],
+      ["a.b", "b"],
+      ["hi.", ""]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "descending",
+    "title": "Downhill",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "task": "Find 5 in a strictly descending list or return -1.",
+    "code": "def solve(x):\n    a,b=0,len(x)-1\n    while a<=b:\n        i=(a+b)//2\n        if x[i]==5:return i\n        if x[i]<5:a=i+1\n        else:b=i-1\n    return -1",
+    "bug": "x[i]<5",
+    "repair": "x[i]>5",
+    "question": "Which direction leads to smaller values?",
+    "tests": [
+      [[9, 7, 5], 2],
+      [[5], 0],
+      [[4, 3], -1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "digits",
+    "title": "Strip a digit",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "task": "Sum the decimal digits of a nonnegative integer.",
+    "code": "def solve(x):\n    if x<10:return x\n    return x%10 + solve(x//100)",
+    "bug": "//100",
+    "repair": "//10",
+    "question": "How many digits disappear at once?",
+    "tests": [
+      [123, 6],
+      [0, 0],
+      [55, 10]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "buckets",
+    "title": "Shared lists",
+    "topic": "Hash maps",
+    "difficulty": "Medium",
+    "task": "Group words by first letter, using keys a and b only.",
+    "code": "def solve(x):\n    d = dict.fromkeys(\"ab\", [])\n    for word in x: d[word[0]].append(word)\n    return d",
+    "bug": "dict.fromkeys(\"ab\", [])",
+    "repair": "{\"a\":[], \"b\":[]}",
+    "question": "Do the two keys reference the same list?",
+    "tests": [
+      [["ant", "bee"], { "a": ["ant"], "b": ["bee"] }],
+      [[], { "a": [], "b": [] }],
+      [["ax"], { "a": ["ax"], "b": [] }]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "median",
+    "title": "Between two values",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "task": "Return twice the median of a sorted list of even positive length.",
+    "code": "def solve(x):\n    m=len(x)//2\n    return x[m]+x[m]",
+    "bug": "x[m]+x[m]",
+    "repair": "x[m-1]+x[m]",
+    "question": "Where are the two middle items?",
+    "tests": [
+      [[2, 8], 10],
+      [[1, 2, 4, 7], 6],
+      [[1, 1], 2]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "trim",
+    "title": "One prefix",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "task": "Remove exactly one leading # if present.",
+    "code": "def solve(x):\n    return x.lstrip(\"#\")",
+    "bug": "x.lstrip(\"#\")",
+    "repair": "x[1:] if x.startswith(\"#\") else x",
+    "question": "How many markers does stripping remove?",
+    "tests": [
+      ["##tag", "#tag"],
+      ["hello", "hello"],
+      ["#", ""]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "ceiling",
+    "title": "Nearest ceiling",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "task": "Return the smallest element at least 6 in a sorted list, or -1.",
+    "code": "def solve(x):\n    a,b=0,len(x)\n    while a<b:\n        m=(a+b)//2\n        if x[m]<6:a=m+1\n        else:b=m\n    return a if a<len(x) else -1",
+    "bug": "return a if",
+    "repair": "return x[a] if",
+    "question": "Does the caller expect an index or a value?",
+    "tests": [
+      [[1, 8], 8],
+      [[6], 6],
+      [[], -1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "power",
+    "title": "Fast powers",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "task": "Compute 2 raised to a nonnegative integer power using recursive squaring.",
+    "code": "def solve(x):\n    if not x:return 1\n    half=solve(x//2)\n    return half*half",
+    "bug": "return half*half",
+    "repair": "return half*half*(2 if x%2 else 1)",
+    "question": "What happens to a leftover factor for an odd exponent?",
+    "tests": [
+      [3, 8],
+      [0, 1],
+      [4, 16]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "zero",
+    "title": "Zero is valid",
+    "topic": "Hash maps",
+    "difficulty": "Medium",
+    "task": "Find the first pair of distinct indices summing to 10, in order of earliest second index, or return an empty list.",
+    "code": "def solve(x):\n    seen={}\n    for i,n in enumerate(x):\n        if seen.get(10-n):return [seen[10-n],i]\n        if n not in seen:seen[n]=i\n    return []",
+    "bug": "if seen.get(10-n)",
+    "repair": "if 10-n in seen",
+    "question": "Is index zero truthy?",
+    "tests": [
+      [
+        [3, 7],
+        [0, 1]
+      ],
+      [
+        [1, 4, 6],
+        [1, 2]
+      ],
+      [[5], []]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "windows",
+    "title": "Widest window",
+    "topic": "Arrays",
+    "difficulty": "Medium",
+    "task": "Return sums of every consecutive block of three values.",
+    "code": "def solve(x):\n    return [sum(x[i:i+3]) for i in range(len(x)-3)]",
+    "bug": "len(x)-3",
+    "repair": "len(x)-2",
+    "question": "How many windows fit into exactly three items?",
+    "tests": [
+      [[1, 2, 3], [6]],
+      [[1, 2], []],
+      [
+        [1, 2, 3, 4],
+        [6, 9]
+      ]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "dash",
+    "title": "First separator",
+    "topic": "Strings",
+    "difficulty": "Medium",
+    "task": "Replace the first underscore with a dash.",
+    "code": "def solve(x):\n    return x.replace(\"_\",\"-\")",
+    "bug": "\"_\",\"-\"",
+    "repair": "\"_\",\"-\",1",
+    "question": "Is there a limit on the number of replacements?",
+    "tests": [
+      ["a_b_c", "a-b_c"],
+      ["abc", "abc"],
+      ["_", "-"]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "nearest",
+    "title": "Closer neighbor",
+    "topic": "Binary search",
+    "difficulty": "Medium",
+    "task": "Find the closest value to 10 in a sorted nonempty list. Break ties toward the smaller number.",
+    "code": "def solve(x):\n    a,b=0,len(x)\n    while a<b:\n        m=(a+b)//2\n        if x[m]<10:a=m+1\n        else:b=m\n    return min(x[max(0,a-1):a+1],key=lambda n:n-10)",
+    "bug": "lambda n:n-10",
+    "repair": "lambda n:abs(n-10)",
+    "question": "Can distance be negative?",
+    "tests": [
+      [[2, 11], 11],
+      [[8, 12], 8],
+      [[1], 1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "gcd",
+    "title": "Common divisor",
+    "topic": "Recursion",
+    "difficulty": "Medium",
+    "task": "Find the greatest common divisor of two positive integers.",
+    "code": "def solve(x):\n    a,b=x\n    if b==0:return a\n    return solve([b,a//b])",
+    "bug": "a//b",
+    "repair": "a%b",
+    "question": "Which result of division preserves common factors?",
+    "tests": [
+      [[12, 6], 6],
+      [[7, 3], 1],
+      [[20, 8], 4]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "groups",
+    "title": "Anagram groups",
+    "topic": "Hash maps",
+    "difficulty": "Medium",
+    "task": "Count groups of words that are anagrams.",
+    "code": "def solve(x):\n    return len(set(\"\".join(sorted(set(w))) for w in x))",
+    "bug": "sorted(set(w))",
+    "repair": "sorted(w)",
+    "question": "Does the key retain letter multiplicity?",
+    "tests": [
+      [["ab", "ba", "aab"], 2],
+      [[], 0],
+      [["aa", "aa"], 1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "product",
+    "title": "Everyone else",
+    "topic": "Arrays",
+    "difficulty": "Hard",
+    "task": "Return the product of all other elements for each index.",
+    "code": "def solve(x):\n    out=[]\n    for i in range(len(x)):\n        v=1\n        for j,n in enumerate(x):\n            if n!=x[i]: v*=n\n        out.append(v)\n    return out",
+    "bug": "n!=x[i]",
+    "repair": "j!=i",
+    "question": "Can equal values have different positions?",
+    "tests": [
+      [
+        [2, 2, 3],
+        [6, 6, 4]
+      ],
+      [
+        [0, 4],
+        [4, 0]
+      ],
+      [[1], [1]]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "overlap",
+    "title": "Shared matches",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "task": "Count occurrences of aa, including overlapping matches.",
+    "code": "def solve(x):\n    return x.count(\"aa\")",
+    "bug": "x.count(\"aa\")",
+    "repair": "sum(x[i:i+2]==\"aa\" for i in range(len(x)))",
+    "question": "Can two occurrences share a letter?",
+    "tests": [
+      ["aaa", 2],
+      ["aaaa", 3],
+      ["aba", 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "mount",
+    "title": "Mountain summit",
+    "topic": "Binary search",
+    "difficulty": "Hard",
+    "task": "Return the peak index in a strictly increasing then decreasing list.",
+    "code": "def solve(x):\n    a,b=0,len(x)-1\n    while a<b:\n        m=(a+b)//2\n        if x[m]<x[m+1]:a=m+1\n        else:b=m-1\n    return a",
+    "bug": "else:b=m-1",
+    "repair": "else:b=m",
+    "question": "Can the current midpoint itself be the summit?",
+    "tests": [
+      [[1, 4, 2], 1],
+      [[2, 3, 6, 4], 2],
+      [[1, 2, 3, 4, 1], 3]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "nested",
+    "title": "Nested total",
+    "topic": "Recursion",
+    "difficulty": "Hard",
+    "task": "Sum the integers inside an arbitrarily nested list.",
+    "code": "def solve(x):\n    if type(x)==int:return x\n    return sum(solve(v) for v in x if type(v)==int)",
+    "bug": " if type(v)==int",
+    "repair": "",
+    "question": "Which children are skipped before recursion?",
+    "tests": [
+      [[1, [2, 3]], 6],
+      [[], 0],
+      [[[[2]]], 2]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "zeros",
+    "title": "Zero-sum spans",
+    "topic": "Hash maps",
+    "difficulty": "Hard",
+    "task": "Count contiguous nonempty runs that sum to zero.",
+    "code": "def solve(x):\n    d={}\n    s=total=0\n    for v in x:\n        s+=v\n        total+=d.get(s,0)\n        d[s]=d.get(s,0)+1\n    return total",
+    "bug": "d={}",
+    "repair": "d={0:1}",
+    "question": "What prefix sum exists before the first number?",
+    "tests": [
+      [[0, 0], 3],
+      [[1, -1], 1],
+      [[1, 2], 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "profit",
+    "title": "Trading days",
+    "topic": "Arrays",
+    "difficulty": "Hard",
+    "task": "Return the largest nonnegative profit from one buy followed by one sale.",
+    "code": "def solve(x):\n    return max(x)-min(x)",
+    "bug": "max(x)-min(x)",
+    "repair": "max([0]+[x[j]-min(x[:j]) for j in range(1,len(x))])",
+    "question": "Can a sale happen before the purchase?",
+    "tests": [
+      [[7, 1, 3], 2],
+      [[3, 2, 1], 0],
+      [[1, 5], 4]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "balanced",
+    "title": "Bracket order",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "task": "Return 1 for balanced parentheses, otherwise 0. Input contains only parentheses.",
+    "code": "def solve(x):\n    n=0\n    for c in x:\n        n+=1 if c==\"(\" else -1\n    return int(n==0)",
+    "bug": "return int(n==0)",
+    "repair": "    if n<0:return 0\n    return int(n==0)",
+    "question": "What must hold for every prefix?",
+    "tests": [
+      [")(", 0],
+      ["(())", 1],
+      ["(()", 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "speed",
+    "title": "Delivery speed",
+    "topic": "Binary search",
+    "difficulty": "Hard",
+    "task": "Given two positive parcel sizes, find the slowest integer speed to finish both in at most 3 hours, rounding time up per parcel.",
+    "code": "def solve(x):\n    a,b=1,max(x)\n    while a<b:\n        m=(a+b)//2\n        if sum(n//m for n in x)<=3:b=m\n        else:a=m+1\n    return a",
+    "bug": "n//m",
+    "repair": "(n+m-1)//m",
+    "question": "How many hours does a partial load require?",
+    "tests": [
+      [[3, 5], 3],
+      [[1, 1], 1],
+      [[6, 6], 6]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "choices",
+    "title": "Take or skip",
+    "topic": "Recursion",
+    "difficulty": "Hard",
+    "task": "Find the greatest sum of nonadjacent nonnegative numbers.",
+    "code": "def solve(x):\n    if not x:return 0\n    return max(solve(x[1:]),x[0]+solve(x[1:]))",
+    "bug": "x[0]+solve(x[1:])",
+    "repair": "x[0]+solve(x[2:])",
+    "question": "Which neighbor becomes forbidden after taking the first value?",
+    "tests": [
+      [[2, 9, 2], 9],
+      [[3, 1, 3], 6],
+      [[], 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "longest",
+    "title": "Unique stretch",
+    "topic": "Hash maps",
+    "difficulty": "Hard",
+    "task": "Return the length of the longest substring without repeated characters.",
+    "code": "def solve(x):\n    start=best=0\n    d={}\n    for i,c in enumerate(x):\n        if c in d:start=d[c]+1\n        d[c]=i\n        best=max(best,i-start+1)\n    return best",
+    "bug": "start=d[c]+1",
+    "repair": "start=max(start,d[c]+1)",
+    "question": "Can the start of a valid window move backwards?",
+    "tests": [
+      ["abba", 2],
+      ["abc", 3],
+      ["", 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "water",
+    "title": "Rain pockets",
+    "topic": "Arrays",
+    "difficulty": "Hard",
+    "task": "Count units of water trapped between bars of nonnegative heights.",
+    "code": "def solve(x):\n    return sum(max(max(x[:i+1]),max(x[i:]))-n for i,n in enumerate(x))",
+    "bug": "max(max",
+    "repair": "min(max",
+    "question": "Which wall limits the water level?",
+    "tests": [
+      [[1, 0, 3], 1],
+      [[3, 1, 3], 2],
+      [[1, 2], 0]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "run",
+    "title": "Longest streak",
+    "topic": "Strings",
+    "difficulty": "Hard",
+    "task": "Find the longest consecutive run of a single character.",
+    "code": "def solve(x):\n    run=best=0\n    prev=\"\"\n    for c in x:\n        run=run+1 if c==prev else 0\n        best=max(best,run)\n        prev=c\n    return best",
+    "bug": "else 0",
+    "repair": "else 1",
+    "question": "Does a new run already contain a character?",
+    "tests": [
+      ["abbba", 3],
+      ["", 0],
+      ["q", 1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "pivot",
+    "title": "Rotated minimum",
+    "topic": "Binary search",
+    "difficulty": "Hard",
+    "task": "Find the smallest value in a rotation of a strictly increasing nonempty list.",
+    "code": "def solve(x):\n    l,r=0,len(x)-1\n    while l<r:\n        m=(l+r)//2\n        if x[m]>x[l]:l=m+1\n        else:r=m\n    return x[l]",
+    "bug": "x[m]>x[l]",
+    "repair": "x[m]>x[r]",
+    "question": "Which endpoint identifies whether the right portion wraps around?",
+    "tests": [
+      [[2, 1], 1],
+      [[1, 2, 3], 1],
+      [[3, 4, 1, 2], 1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "tree",
+    "title": "Tree depth",
+    "topic": "Recursion",
+    "difficulty": "Hard",
+    "task": "Compute maximum nesting depth. Integers have depth 0 and lists add one level.",
+    "code": "def solve(x):\n    if type(x)==int:return 0\n    return 1+sum([solve(i) for i in x]+[0])",
+    "bug": "1+sum",
+    "repair": "1+max",
+    "question": "Does depth combine branches or follow the deepest one?",
+    "tests": [
+      [[[1], [2]], 2],
+      [[[[]]], 3],
+      [[], 1]
+    ],
+    "split": "holdout"
+  },
+  {
+    "id": "rank",
+    "title": "Stable leaderboard",
+    "topic": "Hash maps",
+    "difficulty": "Hard",
+    "task": "Return the most frequent character, breaking ties by earliest appearance in a nonempty string.",
+    "code": "def solve(x):\n    d={}\n    for c in x:d[c]=d.get(c,0)+1\n    return max(sorted(x),key=lambda c:d[c])",
+    "bug": "sorted(x)",
+    "repair": "x",
+    "question": "What order should decide a tie?",
+    "tests": [
+      ["ba", "b"],
+      ["abcbb", "b"],
+      ["zz", "z"]
+    ],
+    "split": "holdout"
   }
 ]
