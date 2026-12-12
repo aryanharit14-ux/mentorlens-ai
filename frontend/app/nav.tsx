@@ -1,0 +1,36 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ScanEye, CodeXml, Columns2 } from "lucide-react";
+export default function Nav() {
+  const path = usePathname();
+  return (
+    <header>
+      <div className="wrap">
+        <Link href="/" className="brand">
+          <ScanEye size={32} />
+          MentorLens
+        </Link>
+        <nav>
+          <Link
+            aria-current={
+              path === "/" || path.startsWith("/practice") ? "page" : undefined
+            }
+            href="/practice/binary-search"
+          >
+            <CodeXml />
+            Practice
+          </Link>
+          <Link
+            aria-current={path === "/review" ? "page" : undefined}
+            href="/review"
+          >
+            <Columns2 />
+            Review
+          </Link>
+        </nav>
+        <span className="guest">Guest session</span>
+      </div>
+    </header>
+  );
+}

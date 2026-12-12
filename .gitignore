@@ -20,3 +20,6 @@ __pycache__/
 *.key
 data/private/
 benchmarks/raw/
+
+*.tsbuildinfo
+next-env.d.ts

@@ -4,7 +4,7 @@ Which hint helps a learner fix a bug without giving away the answer?
 
 MentorLens AI is a planned Python debugging tutor and evaluation platform. Learners will work through failing examples, request progressively more specific hints and retry their code. Reviewers will compare two hints for the same bug before seeing which teaching strategy produced each one.
 
-**Status** · Planning. The first release will focus on Python. There is no running app yet.
+**Status** · Guided demo available. Run `cd frontend && npm ci && npm run dev` and open http://localhost:3000.
 
 [Read the implementation plan](docs/implementation-plan.md) · [See the first exercise](docs/implementation-plan.md#first-exercise) · [Review the evaluation protocol](docs/implementation-plan.md#evaluation-protocol)
 
