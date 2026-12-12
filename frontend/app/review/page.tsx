@@ -34,6 +34,9 @@ export default function Review() {
           <button onClick={() => set("Tie")}>Tie</button>
         )}
       </p>
+      <Link className="action" href="/evaluation">
+        Score more pairs in the evaluation lab →
+      </Link>
       <Link className="action" href="/practice/binary-search">
         Back to practice
       </Link>

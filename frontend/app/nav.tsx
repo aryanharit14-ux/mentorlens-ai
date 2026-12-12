@@ -44,6 +44,12 @@ export default function Nav() {
           >
             Progress
           </Link>
+          <Link
+            href="/evaluation"
+            aria-current={path === "/evaluation" ? "page" : undefined}
+          >
+            Lab
+          </Link>
         </nav>
         <span className="guest">Python practice</span>
       </div>

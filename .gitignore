@@ -28,3 +28,5 @@ frontend/public/vs/
 frontend/public/runtime/
 frontend/public/monaco/
 .ruff_cache/
+
+pairs.generated.json
